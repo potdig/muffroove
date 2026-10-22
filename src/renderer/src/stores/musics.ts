@@ -39,9 +39,6 @@ currentIndex.subscribe(index => {
 })
 
 stateControl.subscribe(control => {
-  if (!controllable) {
-    return
-  }
   controllable.set(false)
 
   const ms = get(musics)

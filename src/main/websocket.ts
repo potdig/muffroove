@@ -27,6 +27,7 @@ function sendMusicInfo(clients: Set<WebSocket> = wss.clients): void {
 
     if (!currentMusic.title) {
       client.send(`play ${basename(currentMusic.path, '.mp3')}`)
+      return
     }
 
     const musicInfo = currentMusic.artist
