@@ -1,6 +1,6 @@
 import { createHash } from 'crypto'
 import { app, dialog, ipcMain } from 'electron'
-import { readFileSync, readdirSync } from 'fs'
+import { readdirSync } from 'fs'
 import { parseFile } from 'music-metadata'
 import { sep } from 'path'
 import { Music } from '../types/music'
@@ -15,12 +15,6 @@ import {
 import { restartWebsocketServer, sendMusicInfo, setCurrentMusic } from './websocket'
 
 function handleIpc(): void {
-  ipcMain.handle('loadFile', (_, path) => {
-    console.log(`Loading: ${path}`)
-    const base64 = readFileSync(path, { encoding: 'base64' })
-    return `data:audio/mpeg;base64,${base64}`
-  })
-
   ipcMain.handle('sendMusicInfo', (_, music) => {
     setCurrentMusic(music)
     sendMusicInfo()

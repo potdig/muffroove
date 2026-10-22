@@ -22,7 +22,8 @@ npm run build:win    # インストーラ作成 → dist/（build:mac / build:li
 src/
   main/        Electron メインプロセス (Node)
     index.ts       ウィンドウ生成（frame: false）、起動処理
-    ipc.ts         ipcMain.handle の全ハンドラ（ファイル読込、フォルダ選択、設定の保存/読込）
+    ipc.ts         ipcMain.handle の全ハンドラ（フォルダ選択、設定の保存/読込）
+    protocol.ts    music:// プロトコル（ローカルの MP3 を Range 対応でストリーム配信）
     config.ts      electron-store による永続化（windowSize, volume, playlist, websocketPort）
     websocket.ts   ws による WebSocket サーバ、曲情報の配信
   preload/
@@ -44,8 +45,8 @@ src/
 
 - **IPC の追加・変更では 3 ファイルを揃える。** `src/main/ipc.ts` のハンドラ、`src/preload/custom-api.ts` の実装、`src/types/custom-api.d.ts` の型です。設定を永続化する場合は、`src/main/config.ts` に `loadXxx` / `saveXxx` の組も追加します。
 - **再生操作は `stateControl` store を経由する。** UI から `player.ts` の関数を直接呼ばず、`stateControl.set('play' | 'stop' | 'next' | 'prev' | 'pause' | 'replay')` で操作します。状態遷移は `stores/musics.ts` の subscribe に集約されています。`controllable` は二重操作を防ぐフラグで、`play` の場合は Howl の `play` イベントで true に戻ります。
-- **音声の読み込み。** メインプロセスが MP3 を base64 の data URL にして renderer に渡します。`musicsInCache`（現在の曲から 3 曲分）だけを Howl として保持し、それ以外は unload します。曲は `Music.hash`（パスの MD5）で識別します。
-- **対応フォーマットは MP3 のみ。** `openFolder` の拡張子フィルタ、`data:audio/mpeg`、`websocket.ts` の `basename(path, '.mp3')` が MP3 前提になっています。
+- **音声の読み込み。** メインプロセスが `music://local/<encodeURIComponent したパス>` で MP3 をストリーム配信し（`src/main/protocol.ts`、Range リクエスト対応）、renderer は Howl を `html5: true` で作って全体を読み込まずに再生します。CSP の `media-src` に `music:` を許可しています。`musicsInCache`（現在の曲から 3 曲分）だけを Howl として保持し、それ以外は unload します。曲は `Music.hash`（パスの MD5）で識別します。
+- **対応フォーマットは MP3 のみ。** `openFolder` の拡張子フィルタ、`protocol.ts` の拡張子チェックと `Content-Type: audio/mpeg`、`websocket.ts` の `basename(path, '.mp3')` が MP3 前提になっています。
 - **WebSocket のメッセージ形式は公開仕様。** `play {title} / {artist}`、`play {title}`、`play {filename}`、`stop` の 4 種類で、外部クライアントが依存しています。変更する場合は README の「Message Specification」も更新してください。
 - ウィンドウはフレームレスです。ヘッダのドラッグ領域は CSS の `-webkit-app-region` で制御しています。
 - Svelte 4 の構文（`on:click`、`$store`、`export let`）を使っています。runes などの Svelte 5 構文は使いません。コンポーネントのスタイルは `<style lang="scss">` で書きます。

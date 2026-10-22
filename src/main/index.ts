@@ -4,6 +4,7 @@ import { join } from 'path'
 import icon from '../../resources/icon.png?asset'
 import { loadWindowSize, saveWindowSize } from './config'
 import { handleIpc } from './ipc'
+import { handleMusicProtocol, registerMusicScheme } from './protocol'
 import { setUpWebSocketServer } from './websocket'
 
 function createWindow(): void {
@@ -47,12 +48,16 @@ function createWindow(): void {
   handleIpc()
 }
 
+registerMusicScheme()
+
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
   // Set app user model id for windows
   electronApp.setAppUserModelId('com.electron')
+
+  handleMusicProtocol()
 
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.

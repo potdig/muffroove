@@ -17,12 +17,11 @@ function loadSounds(musics: Music[]): void {
     if (Object.keys(currentSounds).includes(music.hash)) {
       return
     }
-    window.api.loadFile(music.path).then(src => {
-      const sound = new Howl({
-        src: [src]
-      })
-      currentSounds[music.hash] = sound
-      sound.load()
+    // html5 mode streams the file instead of decoding it entirely before playback
+    currentSounds[music.hash] = new Howl({
+      src: [`music://local/${encodeURIComponent(music.path)}`],
+      format: ['mp3'],
+      html5: true
     })
   })
 }
