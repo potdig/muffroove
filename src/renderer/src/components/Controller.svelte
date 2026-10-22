@@ -1,13 +1,15 @@
 <script lang="ts">
-  import Cog from 'svelte-material-icons/Cog.svelte'
-  import FolderOpen from 'svelte-material-icons/FolderOpen.svelte'
-  import Pause from 'svelte-material-icons/Pause.svelte'
-  import Play from 'svelte-material-icons/Play.svelte'
-  import SkipBackward from 'svelte-material-icons/SkipBackward.svelte'
-  import SkipForward from 'svelte-material-icons/SkipForward.svelte'
-  import Stop from 'svelte-material-icons/Stop.svelte'
-  import VolumeHigh from 'svelte-material-icons/VolumeHigh.svelte'
-  import VolumeLow from 'svelte-material-icons/VolumeLow.svelte'
+  import {
+    mdiCog,
+    mdiFolderOpen,
+    mdiPause,
+    mdiPlay,
+    mdiSkipBackward,
+    mdiSkipForward,
+    mdiStop,
+    mdiVolumeHigh,
+    mdiVolumeLow
+  } from '@mdi/js'
 
   import { volume } from '../stores/misc'
   import {
@@ -18,6 +20,7 @@
     nowPlaying,
     stateControl
   } from '../stores/musics'
+  import Icon from './Icon.svelte'
   import Settings from './Settings.svelte'
 
   const iconWidth = 24
@@ -71,29 +74,29 @@
 <div id="controller">
   <div id="buttons">
     <button on:click={prev} disabled={!$controllable}
-      ><SkipBackward width={iconWidth} height={iconWidth} /></button
+      ><Icon path={mdiSkipBackward} size={iconWidth} /></button
     >
     <button on:click={stop} disabled={!$controllable}
-      ><Stop width={iconWidth} height={iconWidth} /></button
+      ><Icon path={mdiStop} size={iconWidth} /></button
     >
     <button on:click={play} disabled={!$controllable}
-      ><Play width={iconWidth} height={iconWidth} /></button
+      ><Icon path={mdiPlay} size={iconWidth} /></button
     >
     <button on:click={pause} disabled={!$controllable}
-      ><Pause width={iconWidth} height={iconWidth} /></button
+      ><Icon path={mdiPause} size={iconWidth} /></button
     >
     <button on:click={next} disabled={!$controllable}
-      ><SkipForward width={iconWidth} height={iconWidth} /></button
+      ><Icon path={mdiSkipForward} size={iconWidth} /></button
     >
     <button on:click={openFolder} disabled={!$controllable}
-      ><FolderOpen width={iconWidth} height={iconWidth} /></button
+      ><Icon path={mdiFolderOpen} size={iconWidth} /></button
     >
     <button on:click={openSettingsDialog}>
-      <Cog width={iconWidth} height={iconWidth} />
+      <Icon path={mdiCog} size={iconWidth} />
     </button>
   </div>
   <div id="volume">
-    <VolumeLow width={iconWidth} height={iconWidth} />
+    <Icon path={mdiVolumeLow} size={iconWidth} />
     <input
       type="range"
       bind:value={$volume}
@@ -103,7 +106,7 @@
       style="color: red;background: {volumeBackground};"
       on:mouseup={saveVolume}
     />
-    <VolumeHigh width={iconWidth} height={iconWidth} />
+    <Icon path={mdiVolumeHigh} size={iconWidth} />
   </div>
 </div>
 <Settings bind:this={settings} />

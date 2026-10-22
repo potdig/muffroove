@@ -50,7 +50,7 @@ src/
 - **WebSocket のメッセージ形式は公開仕様。** `play {title} / {artist}`、`play {title}`、`play {filename}`、`stop` の 4 種類で、外部クライアントが依存しています。変更する場合は README の「Message Specification」も更新してください。
 - ウィンドウはフレームレスです。ヘッダのドラッグ領域は CSS の `-webkit-app-region` で制御しています。
 - Svelte 5 を使っていますが、コンポーネントは Svelte 4 互換の構文（`on:click`、`$store`、`export let`、`$:`）で書いています（legacy mode）。同じコンポーネント内で runes や `onclick` などの Svelte 5 構文と混在させないでください。エントリ（`main.ts`）は `new App()` ではなく `mount()` を使います。コンポーネントのスタイルは `<style lang="scss">` で書きます。
-- `svelte-material-icons` は peerDependencies が Svelte 4 までなので、`package.json` の `overrides` で Svelte 5 を許可しています。
+- アイコンは `@mdi/js` のパスを `components/Icon.svelte` に渡して描画します（`<Icon path={mdiPlay} size={24} />`）。
 - TypeScript は 6 系です。7 系は svelte-check と typescript-eslint が未対応のため上げられません。`@types/node` は Electron に同梱された Node のメジャーバージョンに合わせます。
 
 ## コードスタイル

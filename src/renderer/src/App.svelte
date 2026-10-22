@@ -1,6 +1,7 @@
 <script lang="ts">
-  import Close from 'svelte-material-icons/Close.svelte'
+  import { mdiClose } from '@mdi/js'
   import Controller from './components/Controller.svelte'
+  import Icon from './components/Icon.svelte'
   import Playlist from './components/Playlist.svelte'
   import SeekBar from './components/SeekBar.svelte'
 
@@ -12,7 +13,7 @@
 <div class="container">
   <header>
     <p>Muffroove</p>
-    <button on:click={quit}><Close width={24} height={24} /></button>
+    <button on:click={quit}><Icon path={mdiClose} size={24} /></button>
   </header>
 
   <main>
