@@ -65,6 +65,10 @@ function resumeSound(): void {
   playingSound?.play()
 }
 
+function isCurrentSound(music: Music): boolean {
+  return !!playingSound && playingSound === currentSounds[music.hash]
+}
+
 function getSeek(): number {
   return playingSound?.state() === 'loaded' ? (playingSound.seek() as number) : 0
 }
@@ -84,6 +88,7 @@ export {
   changeVolume,
   getDuration,
   getSeek,
+  isCurrentSound,
   loadSounds,
   pauseSound,
   playSound,

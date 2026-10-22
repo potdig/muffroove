@@ -3,6 +3,7 @@ import type { Music } from '../../../types/music'
 import type { PlayerState } from '../../../types/player-state'
 import {
   changeVolume,
+  isCurrentSound,
   loadSounds,
   pauseSound,
   playSound,
@@ -55,12 +56,9 @@ stateControl.subscribe(control => {
       window.api.sendMusicInfo(null)
       break
     case 'play':
-      if (!np) {
-        if (ps === 'pause') {
-          resumeSound()
-        } else {
-          playSound(ms[ci])
-        }
+      // resume only if the paused sound is still the current music
+      if (!np && ps === 'pause' && isCurrentSound(ms[ci])) {
+        resumeSound()
       } else {
         stopSound()
         playSound(ms[ci])
