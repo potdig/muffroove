@@ -2,6 +2,7 @@
   import Close from 'svelte-material-icons/Close.svelte'
   import Controller from './components/Controller.svelte'
   import Playlist from './components/Playlist.svelte'
+  import SeekBar from './components/SeekBar.svelte'
 
   function quit(): void {
     window.api.quit()
@@ -16,6 +17,7 @@
 
   <main>
     <Controller></Controller>
+    <SeekBar></SeekBar>
     <Playlist></Playlist>
   </main>
 </div>

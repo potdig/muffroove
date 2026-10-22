@@ -65,7 +65,29 @@ function resumeSound(): void {
   playingSound?.play()
 }
 
+function getSeek(): number {
+  return playingSound?.state() === 'loaded' ? (playingSound.seek() as number) : 0
+}
+
+function getDuration(): number {
+  return playingSound?.state() === 'loaded' ? playingSound.duration() : 0
+}
+
+function seekSound(seconds: number): void {
+  playingSound?.seek(seconds)
+}
+
 function changeVolume(volume: number): void {
   Howler.volume(volume)
 }
-export { changeVolume, pauseSound, playSound, resumeSound, stopSound, loadSounds }
+export {
+  changeVolume,
+  getDuration,
+  getSeek,
+  loadSounds,
+  pauseSound,
+  playSound,
+  resumeSound,
+  seekSound,
+  stopSound
+}
