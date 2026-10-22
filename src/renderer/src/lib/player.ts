@@ -39,6 +39,9 @@ function waitSoundFor(hash: string, callback: (howl: Howl) => void): void {
 function playSound(music: Music): void {
   waitSoundFor(music.hash, sound => {
     playingSound = sound
+    // remove listeners registered by previous plays to avoid firing them multiple times
+    playingSound.off('play')
+    playingSound.off('end')
     playingSound.on('play', () => {
       nowPlaying.set(true)
       // must change here to prevent duplicated control
