@@ -1,14 +1,14 @@
 # AGENTS.md
 
-Muffroove は、再生中の曲情報を WebSocket で配信するデスクトップ音楽プレイヤーです（Electron + Svelte 4 + TypeScript、ビルドは electron-vite）。ユーザー向けの仕様は [README.md](README.md) にあります。
+Muffroove は、再生中の曲情報を WebSocket で配信するデスクトップ音楽プレイヤーです（Electron + Svelte 5 + TypeScript、ビルドは electron-vite）。ユーザー向けの仕様は [README.md](README.md) にあります。
 
 ## コマンド
 
 ```bash
-npm install          # postinstall で electron-builder install-app-deps が走る
+npm install          # postinstall で install-electron と electron-builder install-app-deps が走る（Node 22.12 以上）
 npm run dev          # HMR 付きで起動
 npm run typecheck    # tsc (main/preload) + svelte-check (renderer)
-npm run lint         # eslint --fix
+npm run lint         # eslint --fix（設定は eslint.config.mjs の flat config）
 npm run format       # prettier --write
 npm run build        # typecheck + electron-vite build → out/
 npm run build:win    # インストーラ作成 → dist/（build:mac / build:linux もある）
@@ -49,7 +49,9 @@ src/
 - **対応フォーマットは MP3 のみ。** `openFolder` の拡張子フィルタ、`protocol.ts` の拡張子チェックと `Content-Type: audio/mpeg`、`websocket.ts` の `basename(path, '.mp3')` が MP3 前提になっています。
 - **WebSocket のメッセージ形式は公開仕様。** `play {title} / {artist}`、`play {title}`、`play {filename}`、`stop` の 4 種類で、外部クライアントが依存しています。変更する場合は README の「Message Specification」も更新してください。
 - ウィンドウはフレームレスです。ヘッダのドラッグ領域は CSS の `-webkit-app-region` で制御しています。
-- Svelte 4 の構文（`on:click`、`$store`、`export let`）を使っています。runes などの Svelte 5 構文は使いません。コンポーネントのスタイルは `<style lang="scss">` で書きます。
+- Svelte 5 を使っていますが、コンポーネントは Svelte 4 互換の構文（`on:click`、`$store`、`export let`、`$:`）で書いています（legacy mode）。同じコンポーネント内で runes や `onclick` などの Svelte 5 構文と混在させないでください。エントリ（`main.ts`）は `new App()` ではなく `mount()` を使います。コンポーネントのスタイルは `<style lang="scss">` で書きます。
+- `svelte-material-icons` は peerDependencies が Svelte 4 までなので、`package.json` の `overrides` で Svelte 5 を許可しています。
+- TypeScript は 6 系です。7 系は svelte-check と typescript-eslint が未対応のため上げられません。`@types/node` は Electron に同梱された Node のメジャーバージョンに合わせます。
 
 ## コードスタイル
 
