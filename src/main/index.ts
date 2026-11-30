@@ -48,6 +48,10 @@ function createWindow(): void {
   handleIpc()
 }
 
+// Run the audio service in the browser process so that per-application audio capture
+// (e.g. OBS "Application Audio Capture") can find the audio output of this app
+app.commandLine.appendSwitch('disable-features', 'AudioServiceOutOfProcess')
+
 registerMusicScheme()
 
 // This method will be called when Electron has finished
